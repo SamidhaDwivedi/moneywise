@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoneyWise — Financial Literacy for Everyone</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber: #f59e0b;
+    --amber-light: #fef3c7;
+    --amber-dark: #92400e;
+    --teal: #0d9488;
+    --teal-light: #ccfbf1;
+    --teal-dark: #134e4a;
+    --coral: #f97316;
+    --coral-light: #ffedd5;
+    --coral-dark: #9a3412;
+    --blue: #3b82f6;
+    --blue-light: #eff6ff;
+    --blue-dark: #1e3a8a;
+    --purple: #8b5cf6;
+    --purple-light: #ede9fe;
+    --green: #22c55e;
+    --green-light: #dcfce7;
+    --ink: #1c1917;
+    --ink-muted: #57534e;
+    --ink-faint: #a8a29e;
+    --paper: #fffbf5;
+    --paper-warm: #fef9f0;
+    --paper-mid: #f5f0e8;
+    --border: #e7e0d5;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --radius-pill: 999px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,251,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--amber); display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo-text { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--ink-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--paper); border: none;
+    padding: 0.5rem 1.2rem; border-radius: var(--radius-pill);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #fef3c7 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--amber-light); color: var(--amber-dark);
+    border: 1px solid #fde68a;
+    padding: 0.3rem 1rem; border-radius: var(--radius-pill);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 700; line-height: 1.1;
+    max-width: 800px; margin: 0 auto 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal); }
+  .hero p {
+    font-size: 1.15rem; color: var(--ink-muted);
+    max-width: 540px; margin: 0 auto 2.5rem;
+  }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-youth {
+    background: var(--coral); color: #fff;
+    padding: 0.85rem 2rem; border-radius: var(--radius-pill);
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-youth:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.3); }
+  .btn-elder {
+    background: var(--teal); color: #fff;
+    padding: 0.85rem 2rem; border-radius: var(--radius-pill);
+    font-weight: 600; font-size: 1rem; text-decoration: none;
+    border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-elder:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,0.3); }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--ink); color: var(--paper);
+    padding: 2.5rem 2rem;
+    display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Fraunces', serif; font-size: 2.5rem; font-weight: 700;
+    color: var(--amber); display: block;
+  }
+  .stat-label { font-size: 0.85rem; color: #d6d3d1; margin-top: 0.25rem; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.25rem 0.9rem; border-radius: var(--radius-pill);
+    margin-bottom: 1rem;
+  }
+  .section-h2 {
+    font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700; line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--ink-muted); font-size: 1.05rem; max-width: 560px; margin-bottom: 3rem; }
+
+  /* ── AUDIENCE CARDS ── */
+  .audience-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    max-width: 1100px; margin: 0 auto;
+  }
+  @media (max-width: 700px) { .audience-grid { grid-template-columns: 1fr; } }
+
+  .audience-card {
+    border-radius: 24px; padding: 2.5rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .audience-card:hover { transform: translateY(-4px); }
+  .audience-card.youth { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); border: 1px solid #fed7aa; }
+  .audience-card.elder { background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%); border: 1px solid #99f6e4; }
+
+  .audience-card-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .audience-card h3 {
+    font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .audience-card.youth h3 { color: var(--coral-dark); }
+  .audience-card.elder h3 { color: var(--teal-dark); }
+  .audience-card p { color: var(--ink-muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+  .audience-topics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .topic-pill {
+    font-size: 0.8rem; font-weight: 500; padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-pill); border: 1px solid transparent;
+  }
+  .topic-pill.youth { background: #fff; border-color: #fed7aa; color: var(--coral-dark); }
+  .topic-pill.elder { background: #fff; border-color: #5eead4; color: var(--teal-dark); }
+
+  .card-link {
+    font-weight: 600; font-size: 0.9rem; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 0.6rem 1.4rem; border-radius: var(--radius-pill);
+    transition: opacity 0.2s;
+  }
+  .card-link.youth { background: var(--coral); color: #fff; }
+  .card-link.elder { background: var(--teal); color: #fff; }
+  .card-link:hover { opacity: 0.85; }
+
+  /* ── LESSONS GRID ── */
+  #youth-lessons { background: var(--paper-warm); }
+  #elder-lessons { background: #f0fdfa; }
+
+  .lessons-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .lesson-card {
+    background: #fff; border-radius: var(--radius); padding: 1.75rem;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .lesson-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+  }
+  .lesson-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1rem;
+  }
+  .lesson-card h4 { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .lesson-card p { font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1rem; line-height: 1.5; }
+  .lesson-level {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 0.2rem 0.7rem;
+    border-radius: var(--radius-pill);
+  }
+  .level-beginner { background: var(--green-light); color: #15803d; }
+  .level-intermediate { background: var(--amber-light); color: var(--amber-dark); }
+  .level-advanced { background: var(--purple-light); color: #5b21b6; }
+
+  /* ── TIPS SECTION ── */
+  #tips { background: var(--ink); }
+  #tips .section-h2 { color: var(--paper); }
+  #tips .section-sub { color: #a8a29e; }
+  .tips-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .tip-card {
+    border: 1px solid #292524; border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+  .tip-num {
+    font-family: 'Fraunces', serif; font-size: 2rem;
+    color: var(--amber); font-weight: 700; margin-bottom: 0.75rem;
+  }
+  .tip-card h4 { color: var(--paper); font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .tip-card p { color: #a8a29e; font-size: 0.88rem; line-height: 1.6; }
+
+  /* ── QUIZ ── */
+  #quiz { background: var(--paper-mid); }
+  .quiz-box {
+    background: #fff; border-radius: 24px; padding: 2.5rem;
+    border: 1px solid var(--border); max-width: 680px; margin: 0 auto;
+  }
+  .quiz-q { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 1.5rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.75rem; }
+  .quiz-opt {
+    padding: 1rem 1.25rem; border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border); background: var(--paper);
+    cursor: pointer; font-size: 0.95rem; text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .quiz-opt:hover { border-color: var(--amber); background: var(--amber-light); }
+  .quiz-opt.correct { border-color: var(--green); background: var(--green-light); color: #15803d; font-weight: 500; }
+  .quiz-opt.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+  .quiz-feedback {
+    margin-top: 1.25rem; padding: 1rem 1.25rem;
+    border-radius: var(--radius-sm); font-size: 0.92rem; display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.good { background: var(--green-light); color: #15803d; }
+  .quiz-feedback.bad { background: #fef2f2; color: #991b1b; }
+  .quiz-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1.5rem;
+  }
+  .quiz-counter { font-size: 0.85rem; color: var(--ink-muted); }
+  .quiz-next {
+    background: var(--ink); color: var(--paper);
+    border: none; padding: 0.6rem 1.5rem;
+    border-radius: var(--radius-pill); font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    display: none;
+  }
+  .quiz-next.show { display: block; }
+
+  /* ── SCAM ALERT ── */
+  #scams { background: #fffbeb; }
+  .scam-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+  .scam-badge {
+    background: #fbbf24; color: var(--amber-dark);
+    padding: 0.4rem 1rem; border-radius: var(--radius-pill);
+    font-weight: 700; font-size: 0.85rem;
+  }
+  .scam-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+  .scam-card {
+    background: #fff; border-radius: var(--radius); padding: 1.5rem;
+    border-left: 4px solid #fbbf24;
+  }
+  .scam-card h4 { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.95rem; }
+  .scam-card p { font-size: 0.85rem; color: var(--ink-muted); }
+
+  /* ── GLOSSARY ── */
+  #glossary { background: var(--paper); }
+  .glossary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .glossary-item {
+    background: var(--paper-warm); border-radius: var(--radius-sm);
+    padding: 1.2rem 1.4rem; border: 1px solid var(--border);
+  }
+  .glossary-term { font-weight: 600; font-size: 0.95rem; color: var(--teal-dark); margin-bottom: 0.3rem; }
+  .glossary-def { font-size: 0.85rem; color: var(--ink-muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: #a8a29e;
+    padding: 3rem 2rem; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Fraunces', serif; font-size: 1.5rem;
+    color: var(--paper); font-weight: 700; margin-bottom: 1rem;
+  }
+  footer p { font-size: 0.85rem; max-width: 480px; margin: 0 auto 1.5rem; }
+  .footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-links a { color: #a8a29e; font-size: 0.85rem; text-decoration: none; }
+  .footer-links a:hover { color: var(--paper); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .fade-up-2 { animation: fadeUp 0.6s 0.15s ease forwards; opacity: 0; }
+  .fade-up-3 { animation: fadeUp 0.6s 0.3s ease forwards; opacity: 0; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 999; display: flex; align-items: center; justify-content: center;
+    padding: 1rem; visibility: hidden; opacity: 0; transition: opacity 0.25s;
+  }
+  .modal-overlay.open { visibility: visible; opacity: 1; }
+  .modal {
+    background: #fff; border-radius: 24px; padding: 2.5rem;
+    max-width: 560px; width: 100%; max-height: 80vh; overflow-y: auto;
+    transform: scale(0.95); transition: transform 0.25s;
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+  .modal p, .modal li { font-size: 0.95rem; color: var(--ink-muted); line-height: 1.7; }
+  .modal ul { padding-left: 1.25rem; margin: 0.75rem 0; }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--paper-mid); border: none; border-radius: 50%;
+    width: 36px; height: 36px; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .stats-strip { gap: 2rem; }
+    .hero { padding: 3rem 1.25rem; }
+    section { padding: 3rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" style="position:relative;" id="modalContent">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">💰</div>
+    <span class="nav-logo-text">MoneyWise</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#youth-lessons">For Youth</a></li>
+    <li><a href="#elder-lessons">For Elders</a></li>
+    <li><a href="#quiz">Take a Quiz</a></li>
+    <li><a href="#scams">Stay Safe</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+  </ul>
+  <button class="nav-cta">Start Learning →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="fade-up">
+    <div class="hero-tag">🇮🇳 Made for India · Free & For Everyone</div>
+    <h1>Money skills for a <em>digital world</em></h1>
+    <p>Simple, clear lessons on budgeting, saving, UPI, banking, and staying safe online — for young people and seniors alike.</p>
+    <div class="hero-buttons">
+      <a href="#youth-lessons" class="btn-youth">🎓 I'm under 30</a>
+      <a href="#elder-lessons" class="btn-elder">🌿 I'm 50 or older</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat"><span class="stat-num">₹47T+</span><div class="stat-label">UPI transactions in 2024</div></div>
+  <div class="stat"><span class="stat-num">85%</span><div class="stat-label">Indians now using digital payments</div></div>
+  <div class="stat"><span class="stat-num">₹7,061Cr</span><div class="stat-label">Lost to cyber fraud in 2023</div></div>
+  <div class="stat"><span class="stat-num">Free</span><div class="stat-label">All lessons, always</div></div>
+</div>
+
+<!-- AUDIENCE CARDS -->
+<section style="padding: 5rem 2rem; background: var(--paper);">
+  <div class="section-inner" style="text-align:center; margin-bottom: 3rem;">
+    <span class="section-tag" style="background: var(--amber-light); color: var(--amber-dark);">Choose your path</span>
+    <h2 class="section-h2">Everyone deserves to understand money</h2>
+    <p class="section-sub" style="margin: 0 auto;">Two tailored tracks — same goal: financial confidence in the digital age.</p>
+  </div>
+  <div class="audience-grid">
+    <div class="audience-card youth">
+      <span class="audience-card-emoji">🧑‍💻</span>
+      <h3>Young India</h3>
+      <p>Starting your financial journey? Learn how to budget your first salary, invest early, and use digital tools smartly.</p>
+      <div class="audience-topics">
+        <span class="topic-pill youth">Budgeting 101</span>
+        <span class="topic-pill youth">UPI & Wallets</span>
+        <span class="topic-pill youth">SIP & Investing</span>
+        <span class="topic-pill youth">Credit Score</span>
+        <span class="topic-pill youth">EMI Smart</span>
+      </div>
+      <a href="#youth-lessons" class="card-link youth">Explore Youth Track →</a>
+    </div>
+    <div class="audience-card elder">
+      <span class="audience-card-emoji">🧓</span>
+      <h3>Senior Citizens</h3>
+      <p>New to digital banking? We'll walk you through every step — from using an ATM to spotting scam calls — at your pace.</p>
+      <div class="audience-topics">
+        <span class="topic-pill elder">Digital Banking</span>
+        <span class="topic-pill elder">UPI Step-by-Step</span>
+        <span class="topic-pill elder">Avoiding Fraud</span>
+        <span class="topic-pill elder">Pension & Benefits</span>
+        <span class="topic-pill elder">Online Safety</span>
+      </div>
+      <a href="#elder-lessons" class="card-link elder">Explore Senior Track →</a>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTH LESSONS -->
+<section id="youth-lessons">
+  <div class="section-inner">
+    <span class="section-tag" style="background: var(--coral-light); color: var(--coral-dark);">Youth Track 🎓</span>
+    <h2 class="section-h2">Level up your money game</h2>
+    <p class="section-sub">From zero to financially confident — interactive, practical, real-world.</p>
+    <div class="lessons-grid">
+
+      <div class="lesson-card" onclick="openLesson('budget')">
+        <div class="lesson-icon" style="background: #fff7ed;">💸</div>
+        <h4>The 50-30-20 Budget Rule</h4>
+        <p>Split your income wisely: 50% needs, 30% wants, 20% savings. A rule that actually works.</p>
+        <span class="lesson-level level-beginner">Beginner</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('upi')">
+        <div class="lesson-icon" style="background: #eff6ff;">📱</div>
+        <h4>Mastering UPI & Digital Wallets</h4>
+        <p>What is a VPA? How to send/receive money safely. Difference between UPI, NEFT, IMPS, RTGS.</p>
+        <span class="lesson-level level-beginner">Beginner</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('sip')">
+        <div class="lesson-icon" style="background: var(--green-light);">📈</div>
+        <h4>Start a SIP with ₹500/month</h4>
+        <p>How Systematic Investment Plans work, compound interest magic, and how to begin right now.</p>
+        <span class="lesson-level level-intermediate">Intermediate</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('credit')">
+        <div class="lesson-icon" style="background: var(--purple-light);">🏦</div>
+        <h4>Your Credit Score Explained</h4>
+        <p>What CIBIL score means, how it's calculated, and how to build a great score from scratch.</p>
+        <span class="lesson-level level-intermediate">Intermediate</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('emi')">
+        <div class="lesson-icon" style="background: var(--amber-light);">🛒</div>
+        <h4>Should You Buy on EMI?</h4>
+        <p>The real cost of No-Cost EMIs, credit card interest traps, and when debt is okay vs dangerous.</p>
+        <span class="lesson-level level-intermediate">Intermediate</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('tax')">
+        <div class="lesson-icon" style="background: #fce7f3;">🧾</div>
+        <h4>Income Tax for Beginners</h4>
+        <p>Old vs New regime, Form 16, 80C deductions, and how to file your first ITR without stress.</p>
+        <span class="lesson-level level-advanced">Advanced</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ELDER LESSONS -->
+<section id="elder-lessons">
+  <div class="section-inner">
+    <span class="section-tag" style="background: var(--teal-light); color: var(--teal-dark);">Senior Track 🌿</span>
+    <h2 class="section-h2">Banking made simple</h2>
+    <p class="section-sub">Step-by-step, large text, no jargon. Learn at your own pace with full dignity.</p>
+    <div class="lessons-grid">
+
+      <div class="lesson-card" onclick="openLesson('atm')">
+        <div class="lesson-icon" style="background: var(--teal-light);">🏧</div>
+        <h4>Using an ATM Safely</h4>
+        <p>Step-by-step guide to withdrawing cash, checking balance, and what to do if your card is stuck.</p>
+        <span class="lesson-level level-beginner">Beginner</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('upi-elder')">
+        <div class="lesson-icon" style="background: #eff6ff;">📲</div>
+        <h4>UPI for Seniors — Step by Step</h4>
+        <p>How to use PhonePe, Google Pay, or BHIM to pay at shops and receive money from family.</p>
+        <span class="lesson-level level-beginner">Beginner</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('netbank')">
+        <div class="lesson-icon" style="background: var(--green-light);">💻</div>
+        <h4>Internet Banking Basics</h4>
+        <p>How to log in safely, check your balance, and transfer money online without visiting the bank.</p>
+        <span class="lesson-level level-intermediate">Intermediate</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('pension')">
+        <div class="lesson-icon" style="background: var(--amber-light);">🏛️</div>
+        <h4>Pension & Government Benefits</h4>
+        <p>How to track your EPF, PPF, and check government senior citizen schemes you may be entitled to.</p>
+        <span class="lesson-level level-beginner">Beginner</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('fraud-elder')">
+        <div class="lesson-icon" style="background: #fef2f2;">🚨</div>
+        <h4>Recognise Fraud Calls & Messages</h4>
+        <p>Real examples of KYC fraud, lottery scams, and the golden rule: never share OTP with anyone.</p>
+        <span class="lesson-level level-beginner">Beginner</span>
+      </div>
+
+      <div class="lesson-card" onclick="openLesson('nominee')">
+        <div class="lesson-icon" style="background: var(--purple-light);">📋</div>
+        <h4>Nominees & Wills — Protect Your Family</h4>
+        <p>Why updating your bank nominee matters, how to do it online, and basics of writing a will.</p>
+        <span class="lesson-level level-intermediate">Intermediate</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY TIPS -->
+<section id="tips">
+  <div class="section-inner">
+    <span class="section-tag" style="background: #292524; color: var(--amber);">Universal Rules 🔒</span>
+    <h2 class="section-h2">Golden rules of digital money</h2>
+    <p class="section-sub" style="color: #a8a29e;">These apply to everyone — young or senior, tech-savvy or first-timer.</p>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-num">01</div>
+        <h4>Never share your OTP</h4>
+        <p>No bank, UPI app, or government official will ever ask for your One-Time Password. If they do, it's fraud.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">02</div>
+        <h4>Use strong, unique PINs</h4>
+        <p>Never use your birthday or phone number as a PIN. Use a different PIN for each account and change them regularly.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">03</div>
+        <h4>Check the URL before you pay</h4>
+        <p>Fake websites copy real ones. Always verify you're on the real bank website before entering any details.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">04</div>
+        <h4>Save only what you can lose</h4>
+        <p>Never invest money you'll need in an emergency. Keep 3–6 months of expenses in a liquid savings account.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">05</div>
+        <h4>Enable 2FA everywhere</h4>
+        <p>Turn on two-factor authentication for banking apps, email, and UPI accounts for an extra layer of security.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-num">06</div>
+        <h4>When in doubt, call the bank</h4>
+        <p>Received a suspicious message or call? Hang up and call your bank's official number (back of your card) directly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="section-inner" style="text-align: center;">
+    <span class="section-tag" style="background: var(--blue-light); color: var(--blue-dark);">Test Yourself 🧠</span>
+    <h2 class="section-h2">Quick Money Quiz</h2>
+    <p class="section-sub" style="margin: 0 auto 2rem;">5 questions. No tricks. Let's see how money-smart you are!</p>
+
+    <div class="quiz-box">
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="quiz-options" id="quizOpts"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-counter" id="quizCounter"></span>
+        <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCAM ALERTS -->
+<section id="scams">
+  <div class="section-inner">
+    <div class="scam-header">
+      <span class="scam-badge">⚠️ SCAM ALERT</span>
+    </div>
+    <h2 class="section-h2">Common scams targeting Indians</h2>
+    <p class="section-sub">Know these patterns — recognising them can save your life savings.</p>
+    <div class="scam-grid">
+      <div class="scam-card">
+        <h4>🎰 Fake KYC Update Calls</h4>
+        <p>"Your account will be blocked unless you update KYC." Banks never call asking for OTP or Aadhaar. Hang up immediately.</p>
+      </div>
+      <div class="scam-card">
+        <h4>🤑 Lottery / Cashback Fraud</h4>
+        <p>"You've won ₹50 lakh!" If you didn't enter a lottery, you can't win one. Never pay a "processing fee" to claim a prize.</p>
+      </div>
+      <div class="scam-card">
+        <h4>📲 Fake UPI Payment Request</h4>
+        <p>Scammers send a "collect request" pretending to send you money. Entering your PIN to "receive" will actually send money out.</p>
+      </div>
+      <div class="scam-card">
+        <h4>💼 Investment Scheme Fraud</h4>
+        <p>"Double your money in 30 days." No legitimate investment guarantees extraordinary returns. If it sounds too good, it is.</p>
+      </div>
+      <div class="scam-card">
+        <h4>🔗 Phishing Links via WhatsApp</h4>
+        <p>Links like "sbi-bank-login.com" look real. Always type your bank's URL manually or use the official app only.</p>
+      </div>
+      <div class="scam-card">
+        <h4>🆘 Remote Access Scam</h4>
+        <p>"Allow me to fix your phone via AnyDesk." Never grant screen access to anyone calling unsolicited — they'll drain your accounts.</p>
+      </div>
+    </div>
+    <p style="margin-top: 1.5rem; font-size: 0.9rem; color: var(--ink-muted);">
+      🚨 Been scammed? Report immediately: <strong>Cyber Crime Helpline: 1930</strong> | cybercrime.gov.in
+    </p>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="section-inner">
+    <span class="section-tag" style="background: var(--teal-light); color: var(--teal-dark);">Glossary 📖</span>
+    <h2 class="section-h2">Words you should know</h2>
+    <p class="section-sub">Plain-language definitions for confusing financial terms.</p>
+    <div class="glossary-grid">
+      <div class="glossary-item"><div class="glossary-term">UPI</div><div class="glossary-def">Unified Payments Interface — a system that lets you instantly transfer money between banks using just a mobile number or VPA (like name@upi).</div></div>
+      <div class="glossary-item"><div class="glossary-term">CIBIL Score</div><div class="glossary-def">A 3-digit number (300–900) showing how reliable you are at repaying loans. Above 750 is considered good.</div></div>
+      <div class="glossary-item"><div class="glossary-term">SIP</div><div class="glossary-def">Systematic Investment Plan — investing a fixed amount in mutual funds every month, like a recurring deposit but in markets.</div></div>
+      <div class="glossary-item"><div class="glossary-term">EMI</div><div class="glossary-def">Equated Monthly Instalment — the fixed monthly amount you pay to repay a loan, including principal + interest.</div></div>
+      <div class="glossary-item"><div class="glossary-term">OTP</div><div class="glossary-def">One-Time Password — a temporary code sent to your phone to verify a transaction. Share it with nobody — ever.</div></div>
+      <div class="glossary-item"><div class="glossary-term">KYC</div><div class="glossary-def">Know Your Customer — a bank's process to verify your identity using Aadhaar, PAN, and other documents.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Compound Interest</div><div class="glossary-def">Earning interest on your interest — the most powerful force in investing. Even small amounts grow enormously over time.</div></div>
+      <div class="glossary-item"><div class="glossary-term">Nominee</div><div class="glossary-def">The person who receives your bank account money or insurance payout if you pass away. Always keep this updated.</div></div>
+      <div class="glossary-item"><div class="glossary-term">80C Deduction</div><div class="glossary-def">A tax law allowing you to reduce taxable income by up to ₹1.5 lakh by investing in PPF, ELSS, LIC, home loan principal, etc.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">💰 MoneyWise</div>
+  <p style="color: var(--amber); font-size: 0.95rem; font-weight: 500; margin-bottom: 0.4rem;">Founded by Samidha Dwivedi</p>
+  <p style="color: #d6d3d1; font-size: 0.82rem; margin-bottom: 1rem;">Founder & CEO, MoneyWise</p>
+  <p>A free financial literacy platform for all Indians — from the first salary to a peaceful retirement. No ads, no fees, no confusion.</p>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Youth Track</a>
+    <a href="#">Senior Track</a>
+    <a href="#">Scam Helpline</a>
+    <a href="#">Contact</a>
+  </div>
+  <p style="margin-top: 1.5rem; font-size: 0.78rem; color: #57534e;">© 2025 MoneyWise · Founded & led by Samidha Dwivedi · For educational purposes only · Not financial advice</p>
+</footer>
+
+<script>
+// ─── QUIZ ───────────────────────────────────────────────
+const questions = [
+  {
+    q: "You receive an SMS: 'Your SBI account is blocked. Update KYC by clicking this link.' What do you do?",
+    opts: ["Click the link and update KYC", "Call the number in the SMS", "Ignore and call SBI's official helpline (1800-11-2211)", "Reply with your account number"],
+    correct: 2,
+    feedback: "✅ Correct! Banks never send links to update KYC. Always call the official helpline printed on your card or bank's website."
+  },
+  {
+    q: "The 50-30-20 rule says 20% of income should go to…",
+    opts: ["Entertainment and dining out", "Rent and groceries", "Savings and investments", "Online shopping"],
+    correct: 2,
+    feedback: "✅ Exactly! The 20% is for savings and investments — your future self will thank you."
+  },
+  {
+    q: "Someone sends you a UPI 'collect request' claiming to send you ₹5,000. You enter your PIN. What happened?",
+    opts: ["You received ₹5,000", "You sent ₹5,000 — it's a scam!", "Nothing happened", "Your account got upgraded"],
+    correct: 1,
+    feedback: "⚠️ A collect request means YOU are being asked to pay. You never need your PIN to receive money on UPI. This is a common scam."
+  },
+  {
+    q: "Which CIBIL score range is considered excellent for getting a loan at the best interest rate?",
+    opts: ["300–450", "500–600", "650–700", "750–900"],
+    correct: 3,
+    feedback: "✅ Right! A score of 750 and above puts you in the excellent category, giving you access to the best loan rates."
+  },
+  {
+    q: "Compound interest means…",
+    opts: ["Paying interest only on your principal", "Earning interest on your interest as well", "A type of bank account with no interest", "A government tax on savings"],
+    correct: 1,
+    feedback: "✅ Spot on! Compound interest is 'interest on interest' — the reason starting to save early has such a dramatic effect over time."
+  }
+];
+
+let current = 0, answered = false, score = 0;
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('quizQ').textContent = q.q;
+  document.getElementById('quizCounter').textContent = `Question ${current + 1} of ${questions.length}`;
+  const optsEl = document.getElementById('quizOpts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => answer(i);
+    optsEl.appendChild(btn);
+  });
+  const fb = document.getElementById('quizFeedback');
+  fb.className = 'quiz-feedback';
+  fb.textContent = '';
+  document.getElementById('quizNext').className = 'quiz-next';
+  answered = false;
+}
+
+function answer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.quiz-opt');
+  btns.forEach((b, idx) => {
+    b.style.pointerEvents = 'none';
+    if (idx === q.correct) b.classList.add('correct');
+    else if (idx === i) b.classList.add('wrong');
+  });
+  const fb = document.getElementById('quizFeedback');
+  const isCorrect = i === q.correct;
+  if (isCorrect) score++;
+  fb.textContent = q.feedback;
+  fb.className = 'quiz-feedback show ' + (isCorrect ? 'good' : 'bad');
+  const nextBtn = document.getElementById('quizNext');
+  nextBtn.textContent = current < questions.length - 1 ? 'Next →' : 'See Results';
+  nextBtn.className = 'quiz-next show';
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) {
+    const box = document.querySelector('.quiz-box');
+    box.innerHTML = `
+      <div style="text-align:center; padding: 1rem 0;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">${score >= 4 ? '🏆' : score >= 2 ? '🌱' : '📚'}</div>
+        <h3 style="font-family:'Fraunces',serif; font-size:1.6rem; margin-bottom:0.5rem;">
+          You scored ${score} / ${questions.length}
+        </h3>
+        <p style="color:var(--ink-muted); margin-bottom: 1.5rem;">
+          ${score === 5 ? 'Perfect score! You\'re already money-savvy.' : score >= 3 ? 'Good job! Keep learning to sharpen your skills.' : 'Keep going — every lesson brings you closer to financial confidence.'}
+        </p>
+        <button onclick="restartQuiz()" style="background:var(--ink);color:#fff;border:none;padding:0.75rem 2rem;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:500;cursor:pointer;">Try Again</button>
+      </div>
+    `;
+  } else {
+    renderQuestion();
+  }
+}
+
+function restartQuiz() {
+  current = 0; score = 0;
+  document.querySelector('.quiz-box').innerHTML = `
+    <div class="quiz-q" id="quizQ"></div>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-nav"><span class="quiz-counter" id="quizCounter"></span><button class="quiz-next" id="quizNext" onclick="nextQuestion()">Next →</button></div>
+  `;
+  renderQuestion();
+}
+
+renderQuestion();
+
+// ─── LESSONS MODAL ──────────────────────────────────────
+const lessons = {
+  budget: {
+    title: "💸 The 50-30-20 Budget Rule",
+    body: `<p>The 50-30-20 rule is one of the simplest budgeting frameworks ever created. Here's how it works:</p>
+    <ul>
+      <li><strong>50% → Needs:</strong> Rent, groceries, electricity, transport, EMIs. Things you must pay.</li>
+      <li><strong>30% → Wants:</strong> Dining out, entertainment, subscriptions, shopping. Things you enjoy.</li>
+      <li><strong>20% → Savings:</strong> Emergency fund, investments (SIP, FD, PPF). Money for your future.</li>
+    </ul>
+    <p style="margin-top:1rem;"><strong>Example:</strong> If you earn ₹40,000/month → ₹20,000 for needs, ₹12,000 for wants, ₹8,000 for savings.</p>
+    <p style="margin-top:1rem;">💡 <em>Tip: Automate your savings on the 1st of every month before you can spend it.</em></p>`
+  },
+  upi: {
+    title: "📱 Mastering UPI & Digital Wallets",
+    body: `<p>UPI (Unified Payments Interface) is India's real-time payment system. Here's what you need to know:</p>
+    <ul>
+      <li><strong>VPA</strong> (Virtual Payment Address): Your UPI ID, like <em>yourname@ybl</em>. You use this instead of sharing your account number.</li>
+      <li><strong>How to send:</strong> Open PhonePe/GPay → Enter VPA or phone number → Enter amount → Confirm with PIN.</li>
+      <li><strong>NEFT/IMPS/RTGS:</strong> Bank-to-bank transfers. IMPS is instant, NEFT is in batches, RTGS is for large amounts (₹2L+).</li>
+    </ul>
+    <p style="margin-top:1rem;">🔒 <strong>Golden Rule:</strong> You NEVER need to enter your PIN to receive money. Only enter PIN when SENDING.</p>`
+  },
+  sip: {
+    title: "📈 Start a SIP with ₹500/month",
+    body: `<p>A SIP (Systematic Investment Plan) lets you invest small amounts monthly into mutual funds. Here's the magic:</p>
+    <ul>
+      <li>₹500/month at 12% annual return for 20 years = <strong>~₹4.99 Lakh</strong></li>
+      <li>₹2,000/month same terms = <strong>~₹19.96 Lakh</strong></li>
+    </ul>
+    <p style="margin-top:1rem;">This is called <strong>Compound Interest</strong> — your returns earn returns.</p>
+    <p style="margin-top:0.5rem;"><strong>How to start:</strong> Download Zerodha Coin, Groww, or Paytm Money → Complete KYC → Choose a Mutual Fund → Set a monthly SIP amount → Link your bank.</p>
+    <p style="margin-top:0.5rem;">💡 Start early. Even ₹500/month in your 20s beats ₹5,000/month starting in your 40s.</p>`
+  },
+  credit: {
+    title: "🏦 Your Credit Score Explained",
+    body: `<p>Your CIBIL Score ranges from 300 to 900. It affects whether you get a loan and at what interest rate.</p>
+    <ul>
+      <li><strong>750–900:</strong> Excellent — best rates, easy approval</li>
+      <li><strong>650–749:</strong> Good — usually approved with decent rates</li>
+      <li><strong>Below 650:</strong> Poor — may be rejected or charged high interest</li>
+    </ul>
+    <p style="margin-top:1rem;"><strong>How to build your score:</strong></p>
+    <ul>
+      <li>Pay all EMIs and credit card bills on time</li>
+      <li>Keep credit utilisation below 30% (use less than 30% of your credit card limit)</li>
+      <li>Don't apply for too many loans at once</li>
+      <li>Check your score free at CIBIL or BankBazaar</li>
+    </ul>`
+  },
+  emi: {
+    title: "🛒 Should You Buy on EMI?",
+    body: `<p>EMIs can be helpful or harmful — it depends on how you use them.</p>
+    <ul>
+      <li><strong>"No Cost EMI"</strong> isn't actually free — the interest is often built into the product price.</li>
+      <li>Credit cards charge 24–48% annual interest on unpaid balances. Even one missed payment is very costly.</li>
+      <li>Good EMI use: home loan, education loan, business equipment.</li>
+      <li>Bad EMI use: clothing, gadgets you don't need, holidays beyond your means.</li>
+    </ul>
+    <p style="margin-top:1rem;">🧮 <strong>Rule of thumb:</strong> Your total EMI payments should not exceed 40% of your take-home salary.</p>`
+  },
+  tax: {
+    title: "🧾 Income Tax for Beginners",
+    body: `<p>Income tax in India is filed annually on the IT Department's website (incometaxindia.gov.in).</p>
+    <ul>
+      <li><strong>Old Regime:</strong> More tax slabs but you can claim many deductions (80C, HRA, etc.)</li>
+      <li><strong>New Regime:</strong> Lower rates, fewer deductions. Better if you don't invest in tax-saving instruments.</li>
+      <li><strong>Form 16:</strong> Given by your employer — a summary of your salary and TDS deducted.</li>
+      <li><strong>80C (max ₹1.5L):</strong> PPF, ELSS, LIC, home loan principal, 5-year FD, children's tuition.</li>
+    </ul>
+    <p style="margin-top:1rem;">💡 Use ClearTax or the official e-filing portal to file your ITR for free. The deadline is usually July 31st.</p>`
+  },
+  atm: {
+    title: "🏧 Using an ATM Safely",
+    body: `<p>Here's a step-by-step guide to using an ATM without stress:</p>
+    <ul>
+      <li>1. Insert your debit card into the card slot (chip side facing up, into the machine)</li>
+      <li>2. Select your language (Hindi, English, etc.)</li>
+      <li>3. Enter your 4-digit PIN using the keypad — cover the keypad with your other hand</li>
+      <li>4. Select "Cash Withdrawal" → Choose account type (Savings) → Enter amount</li>
+      <li>5. Collect your cash, card, and receipt</li>
+    </ul>
+    <p style="margin-top:1rem;">🚨 <strong>Safety tips:</strong></p>
+    <ul>
+      <li>Use ATMs inside banks or well-lit areas</li>
+      <li>Never accept help from strangers at the ATM</li>
+      <li>If your card gets stuck, call your bank immediately (number on card)</li>
+    </ul>`
+  },
+  'upi-elder': {
+    title: "📲 UPI for Seniors — Step by Step",
+    body: `<p>UPI lets you pay at shops and receive money from family — without needing cash. Here's how:</p>
+    <ul>
+      <li><strong>Step 1:</strong> Ask your family to help you download BHIM or PhonePe from the official app store</li>
+      <li><strong>Step 2:</strong> Register using your mobile number linked to your bank account</li>
+      <li><strong>Step 3:</strong> Create a UPI PIN (like an ATM PIN — keep it secret)</li>
+      <li><strong>Step 4:</strong> To pay at a shop — scan their QR code → Enter amount → Enter your UPI PIN</li>
+      <li><strong>Step 5:</strong> To receive money from family — share your UPI ID or phone number. They send; money arrives instantly.</li>
+    </ul>
+    <p style="margin-top:1rem;">🔒 <strong>Remember:</strong> You never need your PIN to receive money. Only enter PIN when paying.</p>`
+  },
+  netbank: {
+    title: "💻 Internet Banking Basics",
+    body: `<p>Internet banking lets you check balance and transfer money without visiting the branch.</p>
+    <ul>
+      <li><strong>Step 1:</strong> Visit your bank's official website (e.g., sbi.co.in — type it yourself, don't click links)</li>
+      <li><strong>Step 2:</strong> Click "Personal Banking" or "Net Banking Login"</li>
+      <li><strong>Step 3:</strong> Enter your User ID and password (given when you opened the account)</li>
+      <li><strong>Step 4:</strong> An OTP will come to your registered mobile — enter it</li>
+      <li><strong>Step 5:</strong> You can now check balance, see mini-statement, or transfer money</li>
+    </ul>
+    <p style="margin-top:1rem;">🔐 <strong>Safety:</strong> Always log out after use. Never use internet banking on a public/shared computer.</p>`
+  },
+  pension: {
+    title: "🏛️ Pension & Government Benefits",
+    body: `<p>As a senior citizen, you may be entitled to several important benefits:</p>
+    <ul>
+      <li><strong>EPF (Employee Provident Fund):</strong> If you worked for a salaried job, check your balance at epfindia.gov.in using your UAN number</li>
+      <li><strong>PPF (Public Provident Fund):</strong> A safe government savings scheme. Check your balance through your bank's net banking</li>
+      <li><strong>Senior Citizen Savings Scheme (SCSS):</strong> Offered by post offices and banks — higher interest than regular FDs, with quarterly payouts</li>
+      <li><strong>PM Vaya Vandana Yojana:</strong> A pension scheme offering guaranteed returns for 10 years (check current status at LIC)</li>
+      <li><strong>Higher interest on FDs:</strong> Most banks offer 0.25%–0.5% extra interest on Fixed Deposits for senior citizens</li>
+    </ul>`
+  },
+  'fraud-elder': {
+    title: "🚨 Recognise Fraud Calls & Messages",
+    body: `<p>Fraudsters specifically target senior citizens. Learn to recognise these common tactics:</p>
+    <ul>
+      <li><strong>KYC Fraud:</strong> "Your account will be blocked — share your Aadhaar and OTP." Banks never call asking for OTP.</li>
+      <li><strong>Lottery Scam:</strong> "You've won ₹25 lakh! Pay ₹5,000 processing fee to claim." Hang up. No such lottery exists.</li>
+      <li><strong>Fake Customer Care:</strong> You search for SBI helpline and call a fake number from Google. Always use the number on your passbook.</li>
+      <li><strong>Fear Tactics:</strong> "Your son is in police custody — send money now." Always call your family directly first.</li>
+    </ul>
+    <p style="margin-top:1rem;"><strong>The one golden rule: Never share your OTP, PIN, or Aadhaar number with anyone over phone or message — ever.</strong></p>
+    <p style="margin-top:0.5rem;">Report fraud: <strong>Cyber Crime Helpline: 1930</strong></p>`
+  },
+  nominee: {
+    title: "📋 Nominees & Wills — Protect Your Family",
+    body: `<p>Updating your nominee ensures your money goes to the right person after you.</p>
+    <ul>
+      <li><strong>What is a nominee?</strong> The person who receives your bank balance if you pass away. This is separate from a legal heir — the nominee acts as a trustee.</li>
+      <li><strong>How to update:</strong> Visit your bank branch with your passbook and the nominee's Aadhaar, or do it through internet banking under "Service Requests → Update Nominee."</li>
+      <li><strong>Check all accounts:</strong> Bank account, FD, PPF, insurance policy, and mutual funds each have separate nominee fields.</li>
+      <li><strong>Basic will:</strong> A handwritten will signed by two witnesses is legally valid in India. Consider consulting a lawyer for larger assets.</li>
+    </ul>
+    <p style="margin-top:1rem;">💛 Doing this is one of the greatest gifts you can give your family — reducing their legal burden during a difficult time.</p>`
+  }
+};
+
+function openLesson(key) {
+  const l = lessons[key];
+  if (!l) return;
+  document.getElementById('modalTitle').textContent = l.title;
+  document.getElementById('modalBody').innerHTML = l.body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+</script>
+</body>
+</html>
